@@ -1,22 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, User } from 'lucide-react'; 
+import { Menu, X, User } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isDropdownOpen, setisDropdownOpen] = useState(false);
-  const isDropdownRef = useRef(null); 
-   const [activeSection, setActiveSection] = useState('hero');
+  const isDropdownRef = useRef(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50); //after certain point navbar becomes more dark
+      setScrolled(window.scrollY > 50);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-//this one closes the dropdown by random clicks
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (isDropdownRef.current && !isDropdownRef.current.contains(event.target)) {
@@ -27,24 +27,33 @@ const Navbar = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  // scrolling up and down in sections
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-    setIsOpen(false); 
-    setisDropdownOpen(false); 
+    setIsOpen(false);
+    setisDropdownOpen(false);
   };
 
   const navLinks = [
-    { name: 'Courses', id: 'courses' },
-    { name: 'Projects', id: 'projects' },
-    { name: 'About Us', id: 'about' },
-    { name: 'Team', id: 'team' },
-    { name: 'Testimonials', id: 'testimonials' },
-    { name: 'Contact', id: 'contact' }
+    { name: 'Courses', id: 'courses', type: 'scroll' },
+    { name: 'Projects', id: 'projects', type: 'scroll' },
+    { name: 'About Us', id: 'about', type: 'scroll' },
+    { name: 'Team', id: 'team', type: 'scroll' },
+    { name: 'Testimonials', id: 'testimonials', type: 'scroll' },
+    { name: 'Contact', id: '/contact', type: 'navigate' }, // 👈 Navigate to Contact Page
   ];
+
+  const handleNavClick = (link) => {
+    if (link.type === 'scroll') {
+      scrollToSection(link.id);
+    } else if (link.type === 'navigate') {
+      navigate(link.id);
+      setIsOpen(false);
+      setisDropdownOpen(false);
+    }
+  };
 
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 ${
@@ -53,18 +62,18 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <button
-            onClick={() => scrollToSection('hero')} //this is logo button 
+            onClick={() => scrollToSection('hero')}
             className="text-2xl font-bold text-white hover:text-orange-400 transition-colors"
           >
             DEVSUM
           </button>
 
           {/* navlinks for big screens */}
-          <div className="hidden md:flex items-center space-x-8 ml-auto"> {/* Added ml-auto here */}
+          <div className="hidden md:flex items-center space-x-8 ml-auto">
             {navLinks.map((link) => (
               <button
                 key={link.id}
-                onClick={() => scrollToSection(link.id)}
+                onClick={() => handleNavClick(link)}
                 className="text-white hover:text-orange-400 transition-colors font-medium"
               >
                 {link.name}
@@ -130,7 +139,7 @@ const Navbar = () => {
               {navLinks.map((link) => (
                 <button
                   key={link.id}
-                  onClick={() => scrollToSection(link.id)}
+                  onClick={() => handleNavClick(link)}
                   className="block w-full text-left px-3 py-2 text-white hover:text-orange-400 transition-colors"
                 >
                   {link.name}

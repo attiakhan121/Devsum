@@ -51,7 +51,7 @@
   color: #888;
 }
 
-/* CSS for Swiper */
+/* ✅ Swiper Styles (Combined) */
 .testimonials-swiper .swiper-pagination {
   bottom: 5px;
   display: flex;
@@ -69,11 +69,20 @@
   border-radius: 50%;
 }
 
-.testimonials-swiper .swiper-pagination-bullet-active {
-  background: #f97316;
+/* Remote style override for bullet */
+.swiper-pagination-bullet {
+  background-color: #d1d5db !important; /* Tailwind gray-300 */
+  opacity: 1;
+}
+
+/* Active (current) pagination dot */
+.testimonials-swiper .swiper-pagination-bullet-active,
+.swiper-pagination-bullet-active {
+  background: #f97316 !important; /* Tailwind orange-500 */
   transform: scale(1.2);
 }
 
+/* Swiper navigation buttons */
 .testimonials-swiper .swiper-button-next,
 .testimonials-swiper .swiper-button-prev {
   color: #f97316;

@@ -1,11 +1,12 @@
 @import "tailwindcss";
-body {
-    font-family: 'Poppins', sans-serif;
-    background-color: #0b1c2d;  /* dark background */
-    color: #d3dce6;             /* light text */
-  }
 
-  @theme {
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #0b1c2d;  /* dark background */
+  color: #d3dce6;             /* light text */
+}
+
+@theme {
   --color-bg: #0b1c2d;
   --color-dark-blue: #132c44;
   --color-accent: #ff6b00;

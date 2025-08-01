@@ -1,28 +1,38 @@
 import React from 'react'; 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import "./App.css";
+import "./index.css";
+import 'swiper/css';
+import 'swiper/css/pagination';
+import 'swiper/css/navigation';
+import ScrollToTop from "./ScrollToTop"; 
+
+// Components
 import Button from "./components/Button";
 import Loader from "./components/Loader";
 import FormInput from "./components/FormInput";
 import NotFound from "./components/NotFound";
 import Navbar from "./components/Navbar"; 
+import Footer from "./components/Footer";
+
+// Pages
 import HomePage from './pages/HomePage';
-import Footer from './components/Footer';
-import "./index.css";
-import 'swiper/css';
-import 'swiper/css/pagination';
-import 'swiper/css/navigation';
+import ContactUs from "./pages/ContactUs";
 
 function App() {
   return (
     <>
       <Router>
-      <Navbar />
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-      </Routes>
-      <Footer />
-    </Router>
+      <ScrollToTop />
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/contact" element={<ContactUs />} />
+          {/* Add more routes as needed */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+        <Footer />
+      </Router>
     </>
   );
 }
