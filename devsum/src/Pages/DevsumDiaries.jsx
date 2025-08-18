@@ -1,9 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, useAnimation } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay, EffectCoverflow } from 'swiper/modules';
 import { achievementStats } from '../data/achievementsStats';
 import InternesTestimonials from './DevSumDairiesPage/index';
+import Student from './Student';
 import AOS from 'aos';
 
 import ceo from '../assets/images/ceo.png'
@@ -25,6 +27,7 @@ import { events } from '../data/events';
 import { reviews } from '../data/reviews';
 
 export default function DevsumDiaries() {
+  const navigate = useNavigate();
   const [videoModal, setVideoModal] = useState({ isOpen: false, videoUrl: '', title: '' });
   const [reviewModal, setReviewModal] = useState({ isOpen: false, review: null });
   const controls = useAnimation();
@@ -67,6 +70,10 @@ export default function DevsumDiaries() {
 
   const closeReviewModal = () => {
     setReviewModal({ isOpen: false, review: null });
+  };
+
+  const handleNavigation = (route) => {
+    navigate(route);
   };
 
   return (
@@ -193,6 +200,7 @@ export default function DevsumDiaries() {
                 className="px-8 py-4 bg-orange-500 text-white font-semibold rounded-xl hover:bg-orange-600 transform transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                onClick={() => handleNavigation('/auth')}
               >
                 Share Story
               </motion.button>
@@ -200,6 +208,7 @@ export default function DevsumDiaries() {
                 className="px-8 py-4 border-2 border-slate-600 text-slate-300 font-semibold rounded-xl hover:bg-orange-500 hover:border-orange-500 hover:text-white transform transition-all duration-300"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
+                onClick={() => handleNavigation('/auth')}
               >
                 Start Journey
               </motion.button>
@@ -209,12 +218,7 @@ export default function DevsumDiaries() {
 
         {/* Student Success Stories Section */}
         <section className="py-20 px-4 bg-[#002140] " data-aos="fade-up">
-          <div className="container mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl font-bold text-white mb-4">Student <span className='text-orange-400'>Success Stories</span></h2>
-              <p className="text-slate-300 text-xl">Hear from our accomplished graduates</p>
-            </div>
-          </div>
+          <Student />
         </section>
 
         {/* Intern Success Stories Section */}
@@ -277,7 +281,6 @@ export default function DevsumDiaries() {
           </div>
         </section>
 
-
         {/* Reviews Section */}
 
         <ReviewModal
@@ -327,7 +330,6 @@ export default function DevsumDiaries() {
           </div>
         </section>
 
-
         {/* Last Section */}
         <section className="py-20 px-4 bg-[#002140]" data-aos="fade-up">
           <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-12">
@@ -367,6 +369,7 @@ export default function DevsumDiaries() {
                   className="px-8 py-3 bg-orange-500 text-white font-bold text-base rounded-xl transform transition-all duration-300 flex items-center justify-center gap-2 hover:bg-orange-600"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
+                  onClick={() => handleNavigation('/auth')}
                 >
                   Start Learning <ArrowRight className="w-5 h-5" />
                 </motion.button>
@@ -374,13 +377,14 @@ export default function DevsumDiaries() {
                   className="px-8 py-3 border-2 border-slate-600 text-slate-300 font-bold text-base rounded-xl hover:bg-orange-500 hover:border-orange-600 hover:text-white transform transition-all duration-300 flex items-center justify-center gap-2"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
+                  onClick={() => handleNavigation('/courses')}
                 >
                   Explore Courses <ChevronRight className="w-5 h-5" />
                 </motion.button>
               </motion.div>
             </motion.div>
           </div>
-        </section>     
+        </section>    
       </div>
     </>
   );
