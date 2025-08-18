@@ -3,6 +3,7 @@ import { motion, useAnimation } from 'framer-motion';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination, Autoplay, EffectCoverflow } from 'swiper/modules';
 import { achievementStats } from '../data/achievementsStats';
+import InternesTestimonials from './DevSumDairiesPage/index';
 import AOS from 'aos';
 
 import ceo from '../assets/images/ceo.png'
@@ -218,12 +219,7 @@ export default function DevsumDiaries() {
 
         {/* Intern Success Stories Section */}
         <section className="py-20 px-4" data-aos="fade-up">
-          <div className="container mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-5xl font-bold text-white mb-4">Intern <span className='text-orange-400'>Success Stories</span></h2>
-              <p className="text-slate-300 text-xl">From interns to industry leaders</p>
-            </div>
-          </div>
+          <InternesTestimonials />
         </section>
 
         {/* Events Section */}
