@@ -3,7 +3,11 @@ import {Star, StarOff,Code2,GraduationCap,Rocket,BookOpen,Quote } from 'lucide-r
 import {motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import VideoPopup from './VideoPopup';
-
+import video1 from "../assets/videos/interneevideo.mp4"
+import video2 from "../assets/videos/student1.mp4"
+import video3 from "../assets/videos/student2.mp4"
+import video4 from "../assets/videos/student3.mp4"
+import video5 from "../assets/videos/student4.mp4"
 const StudentSection = ()=>{
     const [showVideo,setShowVideo] =useState(false);
     const [currentIndex,setCurrentIndex]=useState(0);
@@ -12,60 +16,51 @@ const StudentSection = ()=>{
 
     const students =[
     {
-        name:"Muhammad Hanain",
-        photo:"/assets/testimonials/hanain.jpg",
+        name:"Muhammad Naqi",
+        photo:"https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
         background:"Computer Science graduate exploring frontend technologies.",
         learned:'React, Tailwind. CSS',
         result:"Got internship at Devsum",
         rating:5,
         description:'This platform didn’t just teach me — it transformed me. I walked in with doubt, and left with clarity, confidence, and a career.',
-        videoUrl:"/assets/testimonials/Travel Website - Google Chrome 2024-11-25 12-42-07.mp4",
+        videoUrl:video2
 
     },
+   
     {
-        name:"Hussain Muhammad",
-        photo:"/assets/testimonials/hussain-removebg-preview.png",
-        background:"Computer Science graduate exploring frontend technologies.",
-        learned:'React, Tailwind. CSS',
-        result:"Got internship at Devsum",
-        rating:4,
-        description:'Every module felt like a door opening. Today, I look back and see not just progress, but a complete journey from zero to professional.',
-        videoUrl:"https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
-
-    },
-    {
-        name:"Muhammad Hanain",
-        photo:"/assets/testimonials/hanain.jpg",
+        name:"Bilal Hassan",
+        photo:"https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
         background:"Computer Science graduate exploring frontend technologies.",
         learned:'React, Tailwind. CSS',
         result:"Got internship at Devsum",
         rating:5,
         description:'What once felt impossible is now my everyday reality. The mentorship, structure, and support changed the trajectory of my career.',
-        videoUrl:"https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+        videoUrl:video4
 
     },
     {
-        name:"Muhammad Hanain",
-        photo:"/assets/testimonials/hanain.jpg",
+        name:"Laiba Zulfiqar",
+        photo:"https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
         background:"Computer Science graduate exploring frontend technologies.",
         learned:'React, Tailwind. CSS',
         result:"Got internship at Devsum",
         rating:5,
         description:'I never imagined a learning platform could feel so personal. It empowered me to grow at my pace, yet pushed me beyond my limits',
-        videoUrl:"https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+        videoUrl:video5
 
-    },
-    {
-        name:"Muhammad Hanain",
-        photo:"/assets/testimonials/hanain.jpg",
+
+    }, {
+        name:"Kanza Farooq",
+        photo:"https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
         background:"Computer Science graduate exploring frontend technologies.",
         learned:'React, Tailwind. CSS',
         result:"Got internship at Devsum",
-        rating:4,
-        description:'Learning here wasn’t just about skills — it was about belief. I gained confidence, purpose, and most importantly, a vision for my future.',
-        videoUrl:"https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
+        rating:5,
+        description:'I never imagined a learning platform could feel so personal. It empowered me to grow at my pace, yet pushed me beyond my limits',
+        videoUrl:video3
 
     },
+    
 ]
 
 useEffect(()=>{

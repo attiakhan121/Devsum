@@ -1,3 +1,9 @@
+import video1 from "../../assets/videos/interneevideo.mp4"
+import video2 from "../../assets/videos/student1.mp4"
+import video3 from "../../assets/videos/student2.mp4"
+import video4 from "../../assets/videos/student3.mp4"
+import video5 from "../../assets/videos/student4.mp4"
+// import video2 from "../../assets/videos/"
 export const InternesData = [
   {
     id: 1,
@@ -5,9 +11,9 @@ export const InternesData = [
       "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     studentImage:
       "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-    studentName: "Ahmed Khan",
+    studentName: "Ahmed fazil",
     videoUrl:
-      "https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1",
+      video1,
     duration: "3 months",
     companyName: "DevSum",
     technologies: [
@@ -33,8 +39,8 @@ export const InternesData = [
       "https://images.unsplash.com/photo-1620288627223-53302f4e8c74?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     studentImage:
       "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-    studentName: "Fatima Abbas",
-    videoUrl:  "https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1",
+    studentName: "kanza Farooq",
+    videoUrl:  video3,
     duration: "6 months",
     companyName: "DevSum",
     technologies: [
@@ -55,10 +61,10 @@ export const InternesData = [
     companyImage:
       "https://images.unsplash.com/photo-1607748851687-ba9a10438621?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     studentImage:
-      "https://images.unsplash.com/photo-1544725176-7c40e5a71c5e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-    studentName: "Bilal Ahmed",
+      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
+    studentName: "Muhammad Naqi",
     videoUrl:
-      "https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1",
+      video2,
     duration: "4 months",
     companyName: "DevSum",
     technologies: [
@@ -79,9 +85,9 @@ export const InternesData = [
       "https://images.unsplash.com/photo-1581093196277-1c8d47a119b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     studentImage:
       "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-    studentName: "Ayesha Malik",
+    studentName: "Laiba Zulfiqar",
     videoUrl:
-      "https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1",
+      video5,
     duration: "5 months",
     companyName: "DevSum",
     technologies: [
@@ -102,9 +108,9 @@ export const InternesData = [
       "https://images.unsplash.com/photo-1563986768609-322da13575f3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80",
     studentImage:
       "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80",
-    studentName: "Usman Sheikh",
+    studentName: "Ahmed hassan",
     videoUrl:
-      "https://www.youtube.com/embed/ScMzIvxBSi4?autoplay=1",
+      video4,
     duration: "3 months",
     companyName: "DevSum",
     technologies: [

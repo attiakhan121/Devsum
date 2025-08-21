@@ -1,6 +1,5 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-
 const VideoModal = ({ isOpen, onClose, videoUrl, title }) => {
   if (!isOpen) return null;
 
@@ -30,6 +29,9 @@ const VideoModal = ({ isOpen, onClose, videoUrl, title }) => {
             </button>
           </div>
           <div className="aspect-video">
+            {
+            
+            }
             <iframe
               src={videoUrl}
               title={title}
