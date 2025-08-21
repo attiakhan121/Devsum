@@ -22,13 +22,11 @@ import "./index.css";
 import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
-=========
+
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import ContactUs from "./pages/ContactUs";
 import './App.css';
 
-// Import your pages (create them if not already)
->>>>>>>>> Temporary merge branch 2
 
 function App() {
   return (
@@ -36,13 +34,12 @@ function App() {
       <Router>
       <Navbar />
       <Routes>
-<<<<<<<<< Temporary merge branch 1
+
         <Route path="/" element={<HomePage />} />
-=========
+
          <Route path="/contact" element={<ContactUs />} />
      
-        {/* Add more routes as needed */}
->>>>>>>>> Temporary merge branch 2
+    
       </Routes>
       <Footer />
     </Router>
