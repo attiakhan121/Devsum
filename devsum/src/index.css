@@ -1,12 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
-body {
-  font-family: 'Poppins', sans-serif;
-  background-color: #0b1c2d;  /* dark background */
-  color: #d3dce6;             /* light text */
-}
 
-@theme {
+/* Custom Theme Variables */
+:root {
   --color-bg: #0b1c2d;
   --color-dark-blue: #132c44;
   --color-accent: #ff6b00;
@@ -16,6 +13,13 @@ body {
   --color-border-blue: #708090;
 }
 
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--color-bg);
+  color: #d3dce6;
+}
+
+/* Animation */
 @keyframes fadeIn {
   from {
     opacity: 0;

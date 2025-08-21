@@ -1,22 +1,22 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Menu, X, User } from 'lucide-react';
-import { useNavigate } from 'react-router-dom';
+import { Menu, X, User } from 'lucide-react'; 
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [isDropdownOpen, setisDropdownOpen] = useState(false);
-  const isDropdownRef = useRef(null);
-  const navigate = useNavigate();
+  const isDropdownRef = useRef(null); 
+   const [activeSection, setActiveSection] = useState('hero');
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+      setScrolled(window.scrollY > 50); //after certain point navbar becomes more dark
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+//this one closes the dropdown by random clicks
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (isDropdownRef.current && !isDropdownRef.current.contains(event.target)) {
@@ -27,22 +27,24 @@ const Navbar = () => {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  // scrolling up and down in sections
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
-    setIsOpen(false);
-    setisDropdownOpen(false);
+    setIsOpen(false); 
+    setisDropdownOpen(false); 
   };
 
+  // Define navigation links for sections on the home page
   const navLinks = [
-    { name: 'Courses', id: 'courses', type: 'scroll' },
-    { name: 'Projects', id: 'projects', type: 'scroll' },
-    { name: 'About Us', id: 'about', type: 'scroll' },
-    { name: 'Team', id: 'team', type: 'scroll' },
-    { name: 'Testimonials', id: 'testimonials', type: 'scroll' },
-    { name: 'Contact', id: '/contact', type: 'navigate' }, // 👈 Navigate to Contact Page
+    { name: 'Courses', id: 'courses' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'About Us', id: 'about' },
+    { name: 'Team', id: 'team' },
+    { name: 'Testimonials', id: 'testimonials' },
+    { name: 'Contact', id: 'contact' }
   ];
 
   const handleNavClick = (link) => {
@@ -62,23 +64,32 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <button
-            onClick={() => scrollToSection('hero')}
+            onClick={() => scrollToSection('hero')} //this is logo button 
             className="text-2xl font-bold text-white hover:text-orange-400 transition-colors"
           >
             DEVSUM
           </button>
 
           {/* navlinks for big screens */}
-          <div className="hidden md:flex items-center space-x-8 ml-auto">
+          <div className="hidden md:flex items-center space-x-8 ml-auto"> {/* Added ml-auto here */}
             {navLinks.map((link) => (
               <button
                 key={link.id}
-                onClick={() => handleNavClick(link)}
+                onClick={() => scrollToSection(link.id)}
                 className="text-white hover:text-orange-400 transition-colors font-medium"
               >
                 {link.name}
               </button>
             ))}
+
+            {/* Contact Page Link */}
+            <Link
+              to="/contact"
+              onClick={handleDirectLinkClick} //page navigation
+              className="text-white hover:text-orange-400 transition-colors font-medium"
+            >
+              Contact
+            </Link>
 
             <div className="relative" ref={isDropdownRef}>
               <button
@@ -91,18 +102,26 @@ const Navbar = () => {
               </button>
               {isDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-slate-800 rounded-md shadow-lg py-1">
-                  <button className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors">
+                  <Link
+                    to="/auth" // Navigates to the Auth page
+                    onClick={handleDirectLinkClick}
+                    className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors"
+                  >
                     Sign In
-                  </button>
-                  <button className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors">
+                  </Link>
+                  <Link
+                    to="/auth" //same
+                    onClick={handleDirectLinkClick}
+                    className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors"
+                  >
                     Sign Up
-                  </button>
+                  </Link>
                 </div>
               )}
             </div>
           </div>
 
-          {/* mobile navbar controls */}
+          {/* Mobile navbar */}
           <div className="md:hidden flex items-center space-x-4">
             <div className="relative" ref={isDropdownRef}>
               <button
@@ -115,12 +134,20 @@ const Navbar = () => {
               </button>
               {isDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-slate-800 rounded-md shadow-lg py-1">
-                  <button className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors">
+                  <Link
+                    to="/auth"
+                    onClick={handleDirectLinkClick}
+                    className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors"
+                  >
                     Sign In
-                  </button>
-                  <button className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors">
+                  </Link>
+                  <Link
+                    to="/auth"
+                    onClick={handleDirectLinkClick}
+                    className="block px-4 py-2 text-sm text-white hover:bg-orange-500 w-full text-left transition-colors"
+                  >
                     Sign Up
-                  </button>
+                  </Link>
                 </div>
               )}
             </div>
@@ -139,12 +166,21 @@ const Navbar = () => {
               {navLinks.map((link) => (
                 <button
                   key={link.id}
-                  onClick={() => handleNavClick(link)}
+                  onClick={() => scrollToSection(link.id)}
                   className="block w-full text-left px-3 py-2 text-white hover:text-orange-400 transition-colors"
                 >
                   {link.name}
                 </button>
               ))}
+
+              {/* Contact page*/}
+              <Link
+                to="/contact"
+                onClick={handleDirectLinkClick} 
+                className="block w-full text-left px-3 py-2 text-white hover:text-orange-400 transition-colors"
+              >
+                Contact
+              </Link>
             </div>
           </div>
         )}

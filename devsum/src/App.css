@@ -1,4 +1,6 @@
-/* Utility class for optional centered layout */
+/* ----------------------------------
+   Layout & Wrapper
+---------------------------------- */
 .page-wrapper {
   max-width: 1280px;
   margin: 0 auto;
@@ -6,12 +8,14 @@
   text-align: center;
 }
 
-/* Logo styles */
+/* ----------------------------------
+   Logo Styles
+---------------------------------- */
 .logo {
   height: 6em;
   padding: 1.5em;
-  will-change: filter;
   transition: filter 300ms;
+  will-change: filter;
 }
 
 .logo:hover {
@@ -22,15 +26,7 @@
   filter: drop-shadow(0 0 2em #61dafbaa);
 }
 
-/* Card styling */
-.card {
-  background-color: #132c44;
-  color: #ffffff;
-  padding: 2em;
-  border-radius: 1rem;
-}
-
-/* Optional: logo spinning on hover */
+/* Spinning animation */
 @keyframes logo-spin {
   from {
     transform: rotate(0deg);
@@ -46,12 +42,26 @@
   }
 }
 
-/* Misc */
+/* ----------------------------------
+   Card Styling
+---------------------------------- */
+.card {
+  background-color: #132c44;
+  color: #ffffff;
+  padding: 2em;
+  border-radius: 1rem;
+}
+
+/* ----------------------------------
+   Typography
+---------------------------------- */
 .read-the-docs {
   color: #888;
 }
 
-/* ✅ Swiper Styles (Combined) */
+/* ----------------------------------
+   Swiper (Testimonial) Styles
+---------------------------------- */
 .testimonials-swiper .swiper-pagination {
   bottom: 5px;
   display: flex;
@@ -63,19 +73,12 @@
 .testimonials-swiper .swiper-pagination-bullet {
   width: 12px;
   height: 12px;
-  background: #64748b;
-  opacity: 1;
-  transition: all 0.3s;
   border-radius: 50%;
-}
-
-/* Remote style override for bullet */
-.swiper-pagination-bullet {
   background-color: #d1d5db !important; /* Tailwind gray-300 */
   opacity: 1;
+  transition: all 0.3s;
 }
 
-/* Active (current) pagination dot */
 .testimonials-swiper .swiper-pagination-bullet-active,
 .swiper-pagination-bullet-active {
   background: #f97316 !important; /* Tailwind orange-500 */
@@ -97,18 +100,18 @@
   color: #ea580c;
 }
 
-/* ✅ Fade-in animation */
+/* ----------------------------------
+   Animation Utilities
+---------------------------------- */
+.fade-in {
+  animation: fade-in 1s ease-in-out;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(20px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
-}
-
-.fade-in {
-  animation: fade-in 1s ease-in-out;
 }
